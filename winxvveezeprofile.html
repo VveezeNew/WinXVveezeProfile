@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>winxvveeze</title>
+    <!-- Подключаем Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            /* Базовые цвета, которые будут меняться из палитры */
+            --custom-neon: #00ff66;
+            --user-bg-color: #0b071a;
+        }
+        
+        /* ПОСТОЯННО ПЕРЕЛИВАЮЩИЙСЯ НЕОНОВЫЙ ФОН */
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--user-bg-color), #050508, #160a2b, var(--user-bg-color));
+            background-size: 400% 400%;
+            animation: continuousNeonFlow 10s ease infinite;
+        }
+
+        @keyframes continuousNeonFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ЭФФЕКТ СТЕКЛЯННОГО НЕОНА ДЛЯ КАРТОЧЕК */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .cs2-title {
+            font-family: 'Arial Black', 'Impact', sans-serif;
+            letter-spacing: -2px;
+        }
+        
+        .neon-glow {
+            color: var(--custom-neon);
+            text-shadow: 0 0 15px var(--custom-neon), 0 0 30px var(--custom-neon);
+        }
+
+        /* ИСПРАВЛЕНИЕ БАГА КНОПОК: Стили жестко привязаны к переменным */
+        .nav-btn {
+            border-color: rgba(255, 255, 255, 0.05);
+            color: #a1a1aa;
+            background: rgba(0, 0, 0, 0.3);
+            transition: all 0.2s ease;
+        }
+        
+        /* Активное состояние кнопок берет цвет прямо из переменной */
+        .nav-btn.active-page {
+            background-color: var(--custom-neon) !important;
+            color: #000000 !important;
+            box-shadow: 0 0 20px var(--custom-neon);
+            font-weight: 900;
+            border-color: var(--custom-neon) !important;
+        }
+
+        /* Кастомный слайдер-палитра (без использования браузерных элементов) */
+        .hue-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 12px;
+            border-radius: 6px;
+            background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);
+            outline: none;
+        }
+        .hue-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid #000;
+            cursor: pointer;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+        .cs-blink { animation: blink 1.2s infinite; }
+    </style>
+</head>
+<body class="font-sans min-h-screen relative overflow-x-hidden transition-all duration-300" id="body">
+
+    <!-- 1. АУТЕНТИЧНЫЙ ЭКРАН ЗАПУСКА CS2 -->
+    <div id="loading-screen" class="fixed inset-0 bg-black z-50 flex flex-col justify-between p-16 transition-opacity duration-700 ease-in-out">
+        <div></div>
+        <div class="my-auto text-center">
+            <h1 id="valve-logo" class="text-4xl md:text-5xl font-light tracking-[0.3em] text-zinc-300 uppercase transition-all duration-700 opacity-0 transform scale-95 font-serif">
+                winxvveeze
+            </h1>
+            <h2 id="cs2-logo" class="hidden cs2-title text-6xl md:text-8xl font-black text-white uppercase transition-all duration-500 opacity-0 transform scale-105">
+                COUNTER-STRIKE <span class="neon-glow">2</span>
+            </h2>
+        </div>
+        <div id="load-footer" class="max-w-xl mx-auto w-full space-y-2 opacity-0 transition-opacity duration-500">
+            <div class="w-full bg-zinc-900 h-[3px] rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full w-0 transition-all duration-150 ease-out" style="background-color: var(--custom-neon);"></div>
+            </div>
+            <div class="flex justify-between text-[9px] font-mono text-zinc-600 uppercase tracking-widest">
+                <span class="cs-blink">Loading resources...</span>
+                <span id="progress-text">0%</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 2. ОСНОВНОЙ КОНТЕНТ ПРОФИЛЯ -->
+    <div id="main-content" class="opacity-0 transition-opacity duration-1000 ease-in-out min-h-screen flex flex-col justify-between relative pb-32">
+        
+        <header class="w-full pt-8 pb-4 px-6 text-center shrink-0">
+            <h1 class="text-3xl font-extrabold tracking-tighter text-white uppercase font-mono">winxvveeze</h1>
+        </header>
+
+        <main class="flex-1 max-w-2xl mx-auto w-full px-6 py-4 flex items-start justify-center z-10">
+            
+            <!-- СТРАНИЦА: INFORMATION -->
+            <div id="page-info" class="w-full space-y-4 transition-all duration-300 block transform opacity-100 scale-100">
+                <div class="p-6 glass-card rounded-2xl font-mono space-y-4">
+                    <div class="border-b border-white/10 pb-2 flex justify-between items-center">
+                        <span class="text-[10px] uppercase tracking-widest block font-bold transition-colors duration-200" style="color: var(--custom-neon);" id="title-info">// USER PROFILE</span>
+                        <span class="text-zinc-500 text-[10px]">STATUS: ACTIVE</span>
+                    </div>
+                    <div class="text-xs space-y-2 text-zinc-300">
+                        <p><strong class="text-white">Имя:</strong> <span class="dynamic-text-color">Виктор (17 лет)</span></p>
+                        <p><strong class="text-white">Психотип:</strong> <span class="dynamic-text-color">Амбиверт</span></p>
+                        <p><strong class="text-white">Отношения:</strong> <span class="dynamic-text-color">Мышка и клавиатура</span></p>
+                        <p><strong class="text-white">Игровой стиль:</strong> <span class="dynamic-text-color">Рифлер</span></p>
+                        <p><strong class="text-white">Роль:</strong> <span class="dynamic-text-color">Энтри / Плеймейкер / Люркер</span></p>
+                        <p><strong class="text-white">Дата рождения:</strong> <span class="dynamic-text-color">**.**.2009</span></p>
+                        <p><strong class="text-white">Банковская карта:</strong> <span class="text-zinc-500 italic">"ебать че захотели"</span></p>
+                        <p><strong class="text-white">Адрес:</strong> <span class="text-zinc-500 italic">"пушкина дом колотушкина"</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СТРАНИЦА: COMPUTER CONFIGURATION -->
+            <div id="page-comp" class="w-full space-y-4 transition-all duration-300 hidden transform opacity-0 scale-95">
+                <div class="p-6 glass-card rounded-2xl font-mono space-y-4">
+                    <span class="text-[10px] uppercase tracking-widest block font-bold transition-colors duration-200" style="color: var(--custom-neon);" id="title-comp">// HARDWARE DETECTED</span>
+                    <div class="text-xs space-y-2 text-zinc-300">
+                        <p><strong class="text-white">CPU:</strong> AMD Ryzen 5 5000</p>
+                        <p><strong class="text-white">GPU:</strong> NVIDIA GeForce GTX 1660 Super (6GB)</p>
+                        <p><strong class="text-white">RAM:</strong> 16GB RAM @ 3600 MHz</p>
+                        <p><strong class="text-white">MONITOR:</strong> 27' Display (200Hz)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- СТРАНИЦА: КФГ -->
+                        <div id="page-cfg" class="w-full space-y-4 transition-all duration-300 hidden transform opacity-0 scale-95">
+                
+                <div class="p-5 glass-card rounded-2xl font-mono shadow-xl">
+                    <span class="text-[10px] uppercase tracking-widest block font-bold mb-3 transition-colors duration-200" style="color: var(--custom-neon);" id="title-cfg-mouse">// MOUSE SETTINGS</span>
+                    <div class="flex flex-col gap-2 text-xs text-zinc-300">
+                        <div class="flex justify-between border-b border-white/5 pb-1.5"><span class="text-zinc-500">DPI</span> <span class="text-white font-bold">3000</span></div>
+                        <div class="flex justify-between border-b border-white/5 pb-1.5"><span class="text-zinc-500">Sensitivity</span> <span class="text-white font-bold">0.35</span></div>
+                        <div class="flex justify-between border-b border-white/5 pb-1.5"><span class="text-zinc-500">Zoom Sensitivity</span> <span class="text-white font-bold">1.0</span></div>
+                        <div class="flex justify-between border-b border-white/5 pb-1.5"><span class="text-zinc-500">HZ</span> <span class="text-white font-bold">1000</span></div>
+                        <div class="flex justify-between border-b border-white/5 pb-1.5"><span class="text-zinc-500">Raw Input</span> <span class="text-emerald-400 font-bold">Enabled</span></div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="p-5 glass-card rounded-2xl font-mono shadow-xl">
+                        <span class="text-zinc-500 text-[10px] uppercase tracking-widest block font-bold mb-2">// VIEWMODEL</span>
+                        <code class="text-[11px] text-zinc-300 block bg-black/40 p-3 rounded-xl border border-white/5 break-all select-all">viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 1; viewmodel_offset_z -1.8; viewmodel_presetpos 0</code>
+                    </div>
+                    
+                    <div class="p-5 glass-card rounded-2xl font-mono shadow-xl">
+                        <span class="text-zinc-500 text-[10px] uppercase tracking-widest block font-bold mb-2">// HUD & CROSSHAIR</span>
+                        <code class="text-[11px] text-zinc-300 block bg-black/40 p-3 rounded-xl border border-white/5 break-all select-all">cl_hud_color 6; cl_showfps 0; hud_scaling 1.0; hud_showtargetid 1; cl_crosshair_drawoutline 0; cl_crosshaircolor 1</code>
+                    </div>
+
+                    <div class="p-5 glass-card rounded-2xl font-mono shadow-xl">
+                        <span class="text-zinc-500 text-[10px] uppercase tracking-widest block font-bold mb-2">// RADAR</span>
+                        <code class="text-[11px] text-zinc-300 block bg-black/40 p-3 rounded-xl border border-white/5 break-all select-all">cl_hud_radar_scale 1.15; cl_radar_always_centered 1; cl_radar_rotate 1; cl_radar_scale 0.4; cl_radar_square_with_scoreboard 1</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СТРАНИЦА: STATS (Специфический текст НЕ меняется палитрой) -->
+            <div id="page-stats" class="w-full space-y-4 transition-all duration-300 hidden transform opacity-0 scale-95">
+                <div class="p-6 glass-card rounded-2xl font-mono space-y-4">
+                    <span class="text-[10px] uppercase tracking-widest block font-bold transition-colors duration-200" style="color: var(--custom-neon);" id="title-stats">// IN-GAME STATISTICS</span>
+                    <div class="text-xs space-y-2.5 text-zinc-300">
+                        <div class="flex justify-between items-center border-b border-white/5 pb-1.5">
+                            <strong class="text-white">FACEIT LVL-ELO:</strong> 
+                            <span class="bg-gradient-to-r from-yellow-500 to-orange-500 text-black px-2 py-0.5 rounded text-[10px] font-black">YELLOW-ORANGE</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/5 pb-1.5">
+                            <strong class="text-white">PREMIER LEAGUE:</strong> 
+                            <span class="bg-[#b31953] text-white px-2 py-0.5 rounded text-[10px] font-black">DARK PINK ZONE</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/5 pb-1.5">
+                            <strong class="text-white">K/D RATIO:</strong> 
+                            <span class="text-white font-bold">1 - 1.5</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <strong class="text-white">HOURS IN GAME:</strong> 
+                            <span class="text-white font-bold">1000+ hrs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+
+        <!-- ВЫДВИЖНАЯ ПАНЕЛЬ С СЫЛКАМИ И КАСТОМНОЙ ПАЛИТРОЙ -->
+        <div id="sub-panel-links" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 w-11/12 max-w-xl bg-black/80 border border-white/10 p-4 rounded-2xl z-30 opacity-0 translate-y-10 pointer-events-none transition-all duration-300 shadow-2xl backdrop-blur-2xl">
+            
+            <!-- Соцсети -->
+            <div id="links-grid" class="grid grid-cols-2 gap-2">
+                <a href="https://www.faceit.com/ru/players/Vveeze" target="_blank" class="py-2.5 px-3 rounded-xl text-center text-zinc-400 hover:text-white font-mono text-xs uppercase bg-black/30 border border-white/5 hover:border-white/20">FACIET</a>
+                <a href="https://cybershoke.net/profile/76561199869326296" target="_blank" class="py-2.5 px-3 rounded-xl text-center text-zinc-400 hover:text-white font-mono text-xs uppercase bg-black/30 border border-white/5 hover:border-white/20">CYBERSHOKE</a>
+                <a href="https://steamcommunity.com/id/winxvveeze/" target="_blank" class="py-2.5 px-3 rounded-xl text-center text-zinc-400 hover:text-white font-mono text-xs uppercase bg-black/30 border border-white/5 hover:border-white/20">STEAM</a>
+                <a href="https://t.me/VveezeNew" target="_blank" class="py-2.5 px-3 rounded-xl text-center text-zinc-400 hover:text-white font-mono text-xs uppercase bg-black/30 border border-white/5 hover:border-white/20">TELEGRAM</a>
+                
+                <!-- Пятая кнопка -->
+                <button onclick="openSettingsPalette()" class="col-span-2 py-2.5 px-3 rounded-xl text-center text-zinc-400 hover:text-white font-mono text-xs uppercase bg-white/5 border border-white/10 hover:border-white/20 flex items-center justify-center gap-2">
+                    <span>⚙⚙⚙ WEBSITE PALETTE</span>
+                </button>
+            </div>
+
+            <!-- СОБСТВЕННАЯ СИСТЕМА ВЫБОРА ЦВЕТА (ПЛАТФОРМОНЕЗАВИСИМАЯ) -->
+            <div id="palette-settings-block" class="hidden space-y-4 pt-1">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                    <span class="font-mono text-[10px] text-zinc-500 uppercase tracking-widest font-bold">// REAL-TIME PALETTE</span>
+                    <button onclick="closeSettingsPalette()" class="text-zinc-500 hover:text-white font-mono text-[10px]">◀ BACK</button>
+                </div>
+                
+                <div class="space-y-4 font-mono text-xs">
+                    <!-- Выбор цели изменения -->
+                    <div class="flex gap-2">
+                        <button id="target-text-btn" onclick="setPaletteTarget('text')" class="flex-1 py-2 rounded-lg bg-white/10 text-white font-bold text-[11px] border border-white/20">ИЗМЕНИТЬ НЕОН/ТЕКСТ</button>
+                        <button id="target-bg-btn" onclick="setPaletteTarget('bg')" class="flex-1 py-2 rounded-lg bg-zinc-900/60 text-zinc-500 text-[11px] border border-transparent">ИЗМЕНИТЬ ФОН</button>
+                    </div>
+
+                    <!-- Готовые сочные неоновые пресеты -->
+                    <div class="space-y-1.5">
+                        <span class="text-[10px] text-zinc-500 uppercase tracking-wider block">Быстрые пресеты цвета:</span>
+                        <div class="flex justify-between gap-2 bg-black/40 p-2 rounded-xl border border-white/5">
+                            <button onclick="selectQuickColor('#00ff66')" class="w-7 h-7 rounded-full bg-[#00ff66] border border-black/40 shadow-[0_0_8px_#00ff66]"></button>
+                            <button onclick="selectQuickColor('#ff3366')" class="w-7 h-7 rounded-full bg-[#ff3366] border border-black/40 shadow-[0_0_8px_#ff3366]"></button>
+                            <button onclick="selectQuickColor('#33ccff')" class="w-7 h-7 rounded-full bg-[#33ccff] border border-black/40 shadow-[0_0_8px_#33ccff]"></button>
+                            <button onclick="selectQuickColor('#ffaa00')" class="w-7 h-7 rounded-full bg-[#ffaa00] border border-black/40 shadow-[0_0_8px_#ffaa00]"></button>
+                            <button onclick="selectQuickColor('#b555ff')" class="w-7 h-7 rounded-full bg-[#b555ff] border border-black/40 shadow-[0_0_8px_#b555ff]"></button>
+                            <button onclick="selectQuickColor('#ffffff')" class="w-7 h-7 rounded-full bg-[#ffffff] border border-black/40 shadow-[0_0_8px_#ffffff]"></button>
+                            <button onclick="selectQuickColor('#05020c')" class="w-7 h-7 rounded-full bg-[#05020c] border border-white/20"></button>
+                        </div>
+                    </div>
+
+                    <!-- Самописный Спектр -->
+                    <div class="space-y-2 bg-black/40 p-3 rounded-xl border border-white/5">
+                        <div class="flex justify-between text-[10px] text-zinc-500 mb-1">
+                            <span>ПОЛНАЯ ПАЛИТРА (ОБЩИЙ СПЕКТР):</span>
+                            <span id="current-hex-val" class="text-white font-bold">#00ff66</span>
+                        </div>
+                        <input type="range" min="0" max="360" value="140" class="hue-slider" id="hue-range" oninput="handleHueSlider(this.value)">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+               <!-- СИММЕТРИЧНАЯ НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
+        <div class="fixed bottom-0 left-0 w-full bg-black/60 border-t border-white/5 p-4 flex flex-col items-center gap-2 z-40 backdrop-blur-xl shrink-0">
+            <nav class="grid grid-cols-5 gap-1.5 w-full max-w-2xl">
+                <button onclick="navigateTo('info')" id="nav-info" class="nav-btn py-2.5 px-0.5 rounded-xl text-center font-mono text-[10px] sm:text-[11px] uppercase border active-page">info</button>
+                <button onclick="navigateTo('comp')" id="nav-comp" class="nav-btn py-2.5 px-0.5 rounded-xl text-center font-mono text-[10px] sm:text-[11px] uppercase border">pc</button>
+                <button onclick="toggleLinksPanel()" id="nav-links" class="nav-btn py-2.5 px-0.5 rounded-xl text-center font-mono text-[10px] sm:text-[11px] uppercase border font-bold relative">
+                    links <span class="text-[9px]" id="arrow-indicator" style="color: var(--custom-neon);">▲</span>
+                </button>
+                <button onclick="navigateTo('cfg')" id="nav-cfg" class="nav-btn py-2.5 px-0.5 rounded-xl text-center font-mono text-[10px] sm:text-[11px] uppercase border">кфг</button>
+                <button onclick="navigateTo('stats')" id="nav-stats" class="nav-btn py-2.5 px-0.5 rounded-xl text-center font-mono text-[10px] sm:text-[11px] uppercase border">stats</button>
+            </nav>
+            <div class="font-mono text-[9px] text-zinc-600 tracking-wider">TRAINING: <span class="text-zinc-500 italic">soon..</span></div>
+        </div>
+    </div>
+
+    <script>
+        const subPanelLinks = document.getElementById('sub-panel-links');
+        const linksGrid = document.getElementById('links-grid');
+        const paletteSettingsBlock = document.getElementById('palette-settings-block');
+        
+        let currentPaletteTarget = 'text';
+
+        function openSettingsPalette() {
+            linksGrid.classList.add('hidden');
+            paletteSettingsBlock.classList.remove('hidden');
+        }
+
+        function closeSettingsPalette() {
+            paletteSettingsBlock.classList.add('hidden');
+            linksGrid.classList.remove('hidden');
+        }
+
+        function setPaletteTarget(target) {
+            currentPaletteTarget = target;
+            const textBtn = document.getElementById('target-text-btn');
+            const bgBtn = document.getElementById('target-bg-btn');
+            
+            if(target === 'text') {
+                textBtn.className = "flex-1 py-2 rounded-lg bg-white/10 text-white font-bold text-[11px] border border-white/20";
+                bgBtn.className = "flex-1 py-2 rounded-lg bg-zinc-900/60 text-zinc-500 text-[11px] border border-transparent";
+            } else {
+                bgBtn.className = "flex-1 py-2 rounded-lg bg-white/10 text-white font-bold text-[11px] border border-white/20";
+                textBtn.className = "flex-1 py-2 rounded-lg bg-zinc-900/60 text-zinc-500 text-[11px] border border-transparent";
+            }
+        }
+
+        function handleHueSlider(hue) {
+            const hex = hslToHex(hue, 100, 50);
+            document.getElementById('current-hex-val').innerText = hex;
+            applyColorChange(hex);
+        }
+
+        function selectQuickColor(hex) {
+            document.getElementById('current-hex-val').innerText = hex;
+            applyColorChange(hex);
+        }
+
+        // РЕАЛТАЙМ ПЕРЕКРАСКА БЕЗ БАГОВ
+        function applyColorChange(hex) {
+            if(currentPaletteTarget === 'text') {
+                // Меняем глобальный неон
+                document.documentElement.style.setProperty('--custom-neon', hex);
+                
+                // Перекрашиваем только динамический текст анкеты
+                document.querySelectorAll('.dynamic-text-color').forEach(el => {
+                    el.style.color = hex;
+                });
+            } else {
+                // Меняем опорную точку переливания фона
+                document.documentElement.style.setProperty('--user-bg-color', hex);
+            }
+
+            // МГНОВЕННЫЙ ФИКС АКТИВНОЙ КНОПКИ: Стили применяются ко всем кнопкам на лету
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.classList.contains('active-page')) {
+                    btn.style.backgroundColor = document.documentElement.style.getPropertyValue('--custom-neon');
+                    btn.style.borderColor = document.documentElement.style.getPropertyValue('--custom-neon');
+                    btn.style.boxShadow = `0 0 20px ${document.documentElement.style.getPropertyValue('--custom-neon')}`;
+                } else {
+                    btn.style.backgroundColor = '';
+                    btn.style.borderColor = '';
+                    btn.style.boxShadow = '';
+                }
+            });
+            
+            document.getElementById('arrow-indicator').style.color = document.documentElement.style.getPropertyValue('--custom-neon');
+            document.getElementById('progress-bar').style.backgroundColor = document.documentElement.style.getPropertyValue('--custom-neon');
+        }
+
+        function hslToHex(h, s, l) {
+            l /= 100;
+            const a = s * Math.min(l, 1 - l) / 100;
+            const f = n => {
+                const k = (n + h / 30) % 12;
+                const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+                return Math.round(255 * color).toString(16).padStart(2, '0');
+            };
+            return `#${f(0)}${f(8)}${f(4)}`;
+        }
+
+        function navigateTo(pageId) {
+            closeLinksPanel();
+            const pages = ['info', 'comp', 'cfg', 'stats'];
+            pages.forEach(p => {
+                document.getElementById(`page-${p}`).className = "w-full space-y-4 transition-all duration-300 hidden transform opacity-0 scale-95";
+                document.getElementById(`nav-${p}`).classList.remove('active-page');
+            });
+            
+            const activePage = document.getElementById(`page-${pageId}`);
+            const activeBtn = document.getElementById(`nav-${pageId}`);
+            
+            activePage.classList.remove('hidden');
+            setTimeout(() => {
+                activePage.className = "w-full space-y-4 transition-all duration-300 block transform opacity-100 scale-100";
+            }, 50);
+            
+            activeBtn.classList.add('active-page');
+            // Триггерим обновление, чтобы кнопка сразу окрасилась в выбранную палитру
+            applyColorChange(document.getElementById('current-hex-val').innerText);
+        }
+
+        let linksOpen = false;
+        function toggleLinksPanel() {
+            const btnLinks = document.getElementById('nav-links');
+            if (!linksOpen) {
+                subPanelLinks.className = "fixed bottom-24 left-1/2 transform -translate-x-1/2 w-11/12 max-w-xl bg-black/80 border border-white/10 p-4 rounded-2xl z-30 opacity-100 translate-y-0 transition-all duration-300 shadow-2xl backdrop-blur-2xl";
+                btnLinks.classList.add('active-page');
+                linksOpen = true;
+            } else {
+                closeLinksPanel();
+            }
+            applyColorChange(document.getElementById('current-hex-val').innerText);
+        }
+
+        function closeLinksPanel() {
+            const btnLinks = document.getElementById('nav-links');
+            subPanelLinks.className = "fixed bottom-24 left-1/2 transform -translate-x-1/2 w-11/12 max-w-xl bg-black/80 border border-white/10 p-4 rounded-2xl z-30 opacity-0 translate-y-10 pointer-events-none transition-all duration-300 shadow-2xl backdrop-blur-2xl";
+            if (btnLinks) btnLinks.classList.remove('active-page');
+            linksOpen = false;
+            setTimeout(closeSettingsPalette, 300);
+        }
+
+        // ЛОГИКА СТАРТОВОЙ ЗАГРУЗКИ Ресурсов CS2
+        setTimeout(() => { document.getElementById('valve-logo').style.opacity = '1'; }, 300);
+        setTimeout(() => { document.getElementById('valve-logo').style.opacity = '0'; }, 1400);
+        setTimeout(() => {
+            document.getElementById('valve-logo').style.display = 'none';
+            const csLogo = document.getElementById('cs2-logo');
+            csLogo.classList.remove('hidden');
+            setTimeout(() => {
+                csLogo.style.opacity = '1';
+                document.getElementById('load-footer').style.opacity = '1';
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.floor(Math.random() * 15) + 5;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            document.getElementById('loading-screen').style.opacity = '0';
+                            document.getElementById('main-content').style.opacity = '1';
+                            setTimeout(() => { document.getElementById('loading-screen').style.display = 'none'; }, 700);
+                        }, 350);
+                    }
+                    document.getElementById('progress-bar').style.width = progress + '%';
+                    document.getElementById('progress-text').innerText = progress + '%';
+                }, 90);
+            }, 50);
+        }, 2000);
+    </script>
+</body>
+</html>
